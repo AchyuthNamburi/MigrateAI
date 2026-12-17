@@ -141,7 +141,13 @@ function renderAgentStages(job) {
   const section = $("#agent-activity");
   section.hidden = !job.engine;
   if (section.hidden) return;
-  const labels = { discovery: "Discovery", migration: "Migration draft", review: "Review", approval: "Approval", verified: "Static checks" };
+  const labels = {
+    discovery: "Framework detection",
+    migration: "Rule-based analysis",
+    review: "Plan summary",
+    approval: "User approval",
+    verified: "Approved diff and ZIP checks",
+  };
   const stages = job.state === "exported" ? [...job.agent_stages, "approval", "verified"] : job.agent_stages;
   $("#agent-stages").replaceChildren(...stages.map((stage) => element("li", "", labels[stage] || stage)));
   const detail = $("#agent-workflow-detail");
@@ -156,13 +162,21 @@ function renderAgentStages(job) {
   const review = $("#agent-review");
   review.replaceChildren();
   const advisory = job.review;
-  if (!advisory || advisory.status === "not_requested" || advisory.status === "skipped") return;
-  if (advisory.status === "completed") {
+  if (advisory?.status === "completed") {
     const list = element("ul");
     for (const check of advisory.checks) list.append(element("li", "", reviewLabels[check]));
     review.append(element("p", "agent-review", `AI review checklist · ${advisory.model}`), list);
   } else {
-    review.append(element("p", "agent-review", "The optional cloud review was unavailable. The draft used static review."));
+    const status = {
+      not_requested: "AI review was off for this job.",
+      skipped: "AI review was skipped for this job.",
+      disabled: "AI review is disabled for this deployment.",
+      unavailable: "The AI reviewer was unavailable for this job.",
+    };
+    const message = capabilities?.public_preview
+      ? "AI review is off in the public preview. The selected framework rules produced this draft."
+      : status[advisory?.status] || "AI review status unavailable.";
+    review.append(element("p", "agent-review", message));
   }
 }
 
@@ -175,8 +189,8 @@ function renderJob(job) {
   state.textContent = states[job.state];
   state.className = `status-pill ${job.state}`;
   const metrics = [
-    [job.file_count, "Snapshot files"],
-    [job.edits, "Source edits"],
+    [job.file_count, "Files imported"],
+    [job.edits, "Code rewrites"],
     [job.changes.length, "Files changed"],
   ];
   $("#job-metrics").replaceChildren(...metrics.map(([value, description]) => {
@@ -184,7 +198,8 @@ function renderJob(job) {
     metric.append(element("strong", "", String(value)), element("span", "", description));
     return metric;
   }));
-  $("#changes-summary").textContent = job.reason || `${countLabel(job.edits, "automatic source edit")}${job.detected.length ? ` · ${job.detected.join(" · ")}` : ""}`;
+  const scope = job.edits === 0 && job.changes.length ? "Dependency changes only" : countLabel(job.edits, "code rewrite");
+  $("#changes-summary").textContent = job.reason || [scope, ...job.detected].join(" · ");
   renderDiffPanel($("#changes-panel"), job.changes);
   $("#job-notices").replaceChildren(...job.notices.map((notice) => element("li", "", notice)));
   feedback($("#export-feedback"));
