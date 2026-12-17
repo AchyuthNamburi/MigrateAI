@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112928">
+  <title>Migrate AI · Migration Studio</title>
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script src="/assets/dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#new" aria-label="Migrate AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span>Migrate<span class="brand-ai"> AI</span><small>Migration Studio</small></span></a>
+      <nav class="navigation" aria-label="Workspace">
+        <a href="#new" data-route="new" aria-current="page"><span class="nav-icon" aria-hidden="true">＋</span> New migration</a>
+        <a href="#history" data-route="history"><span class="nav-icon" aria-hidden="true">◷</span> History</a>
+        <a href="#support" data-route="support"><span class="nav-icon" aria-hidden="true">▤</span> Frameworks</a>
+      </nav>
+      <div class="sidebar-footer"><span class="local-dot"></span><div><span id="workspace-mode">Local workspace</span><small>GitHub imports · Static analysis</small></div></div>
+    </aside>
+
+    <main id="main" class="main">
+      <header class="topbar"><div class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong id="breadcrumb">New migration</strong></div><a id="api-docs" class="top-link" href="/docs" target="_blank" rel="noopener">API docs <span aria-hidden="true">↗</span></a></header>
+      <div class="content">
+        <section id="view-new" aria-labelledby="main-title">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="hero-label"><span></span> MIGRATION WORKSPACE</span>
+              <h1 id="main-title">Migrate a repository.</h1>
+              <p id="hero-description">Bring in a public GitHub repository, review the proposed changes, and download the updated source.</p>
+            </div>
+            <div class="hero-graphic" aria-hidden="true"><div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div><div class="orbit-diagonal"></div><span class="orbit-point point-a"></span><span class="orbit-point point-b"></span><span class="orbit-point point-c"></span><div class="graphic-tile graphic-old">v1</div><div class="graphic-tile graphic-new">v2</div></div>
+          </div>
+
+          <ol class="steps" aria-label="Migration steps">
+            <li class="current"><span>1</span><strong>Import</strong></li><li><span>2</span><strong>Review changes</strong></li><li><span>3</span><strong>Download ZIP</strong></li>
+          </ol>
+
+          <div class="work-grid">
+            <section class="card import-card" aria-labelledby="import-title">
+              <div class="section-heading"><span class="section-icon" aria-hidden="true">↳</span><div><h2 id="import-title">Import a repository</h2><p id="import-description">Choose a public repository you’re authorized to migrate.</p></div></div>
+              <form id="import-form">
+                <label for="repository-url">GitHub repository URL</label>
+                <div class="input-with-icon"><span aria-hidden="true">↗</span><input id="repository-url" name="repository_url" type="url" placeholder="https://github.com/owner/repository" autocomplete="url" required maxlength="256"></div>
+                <label for="repository-ref">Branch, tag, or commit <span class="optional">Optional</span></label>
+                <input id="repository-ref" name="ref" placeholder="Default branch" maxlength="200" spellcheck="false">
+                <label for="migration-path">Migration path</label>
+                <select id="migration-path" name="migration_id"><option value="auto">Auto-detect from repository</option><option value="pydantic-v1-to-v2">Pydantic 1 → 2</option><option value="react-18-to-19">React 18 → 19</option><option value="django-42-to-52">Django 4.2 → 5.2</option></select>
+                <div id="cloud-review-settings" hidden><label class="checkbox-label"><input id="review-request" type="checkbox"> Request cloud review of migration metadata</label><p class="field-hint">Shares only the migration path and edit counts.</p></div>
+                <div id="import-feedback" class="feedback" role="status" hidden></div>
+                <div class="form-actions"><button id="analyze-button" class="button primary" type="submit">Analyze repository <span aria-hidden="true">→</span></button><button id="example-button" class="button secondary" type="button">Use bundled example</button></div>
+              </form>
+            </section>
+
+            <aside class="card scope-card" aria-labelledby="scope-title">
+              <h2 id="scope-title">Migration scope</h2>
+              <div class="target-path"><div class="target-symbol" aria-hidden="true">↗</div><div><strong id="scope-path-title">Pydantic, React, and Django</strong><span id="scope-path-detail">Choose a path or detect from the repository</span></div></div>
+              <dl class="scope-list"><div><dt>Input</dt><dd id="scope-input">Public GitHub</dd></div><div><dt>Verification</dt><dd>Static checks</dd></div><div><dt>Output</dt><dd>Full source ZIP</dd></div></dl>
+              <a class="text-link" href="#support">Explore migration paths <span aria-hidden="true">↗</span></a>
+            </aside>
+          </div>
+
+          <section class="history-preview" aria-labelledby="recent-title"><div class="heading-row"><h2 id="recent-title">Recent migrations</h2><a class="text-link" href="#history">View history <span aria-hidden="true">→</span></a></div><p id="preview-retention" class="field-hint" hidden>Download your ZIP after approval. History expires after four hours and may clear when the host restarts.</p><div id="recent-list" class="job-list"></div></section>
+        </section>
+
+        <section id="view-operation" aria-labelledby="operation-title" hidden>
+          <a class="text-link back-link" href="#new">← New migration</a>
+          <div class="page-title"><div><h1 id="operation-title" tabindex="-1">Migration operation</h1><p id="operation-subtitle">Reading the saved operation…</p></div></div>
+          <section class="card operation-card" aria-labelledby="operation-status-title"><div class="section-heading"><span class="section-icon" aria-hidden="true">◷</span><div><h2 id="operation-status-title">Operation status</h2><p>The worker records progress here while the browser is closed.</p></div></div><div id="operation-feedback" class="feedback" role="status"></div><button id="cancel-operation" class="button secondary" type="button" hidden>Cancel operation</button></section>
+        </section>
+
+        <section id="view-job" aria-labelledby="job-title" hidden>
+          <a class="text-link back-link" href="#new">← New migration</a>
+          <div class="page-title"><div><p class="eyebrow" id="job-kicker">Migration review</p><h1 id="job-title" tabindex="-1"></h1><p id="job-ref"></p></div><span id="job-state" class="status-pill"></span></div>
+          <div id="job-error" class="feedback" role="alert" hidden></div>
+          <div id="job-content" hidden>
+            <div id="job-metrics" class="metrics"></div>
+            <div class="review-grid">
+              <section class="card changes-card" aria-labelledby="changes-title"><div class="section-heading"><span class="section-icon" aria-hidden="true">±</span><div><h2 id="changes-title">Proposed file changes</h2><p id="changes-summary"></p></div></div><div id="changes-panel"></div></section>
+              <aside class="card export-card" aria-labelledby="export-title"><div class="section-heading"><span class="section-icon" aria-hidden="true">↓</span><div><h2 id="export-title">Repository ZIP</h2><p id="export-summary"></p></div></div><ul id="job-notices" class="notices"></ul><div id="export-feedback" class="feedback" role="status" hidden></div><div id="export-actions"></div></aside>
+            </div>
+            <section id="agent-activity" class="card agent-card" aria-labelledby="activity-title" hidden><div class="section-heading"><span class="section-icon" aria-hidden="true">↪</span><div><h2 id="activity-title">Agent workflow</h2><p id="agent-workflow-detail">LangGraph checkpointed stages</p></div></div><ol id="agent-stages" class="agent-stages"></ol><div id="agent-review"></div></section>
+          </div>
+        </section>
+
+        <section id="view-history" aria-labelledby="history-title" hidden><div class="page-title"><div><h1 id="history-title" tabindex="-1">Migration history</h1><p>Open a prior analysis, finish a review, or download a prepared ZIP.</p></div><a class="button primary" href="#new">New migration <span aria-hidden="true">＋</span></a></div><section id="history-operations" class="operation-history" aria-labelledby="operations-heading" hidden><div class="heading-row"><h2 id="operations-heading">Recent operations</h2></div><div id="operation-list" class="job-list"></div></section><div id="history-list" class="job-list"></div></section>
+
+        <section id="view-support" aria-labelledby="support-title" hidden>
+          <div class="page-title"><div><h1 id="support-title" tabindex="-1">Migration paths</h1><p>See which framework upgrades you can preview and which are planned.</p></div></div>
+          <div id="capability-list" class="capability-list" aria-live="polite"></div>
+          <aside class="card support-card capability-note"><h2>Before using the ZIP</h2><p>Run the project's dependency install and tests after extracting the ZIP. Static previews flag lockfiles and conflicting configurations for manual review.</p></aside>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

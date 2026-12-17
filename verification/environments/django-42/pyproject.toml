@@ -1,0 +1,8 @@
+[project]
+name = "migrate-ai-django-42"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = ["Django==4.2.30"]
+
+[tool.uv]
+package = false

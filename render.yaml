@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: migrate-ai-preview
+    runtime: python
+    plan: free
+    autoDeployTrigger: "off"
+    healthCheckPath: /health/ready
+    buildCommand: uv sync --locked --extra dashboard --no-dev --no-editable
+    startCommand: .venv/bin/python -m migrate_ai.preview_server
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.14"
+      - key: UV_VERSION
+        value: "0.10.0"
+      - key: MIGRATE_AI_PROFILE
+        value: public_preview
+      - key: MIGRATE_AI_SESSION_SECRET
+        generateValue: true
